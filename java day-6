@@ -1,0 +1,81 @@
+1. Explain about class and objects
+2. Create a program as  follows:
+
+      Parent Class: Person who can walk,run,sit and has attributes height,weight
+      Child Class: Student who has own method study and also can inherit the methods and properties from Person
+     Print the results
+
+Class:
+A class is a blueprint or a template that defines the properties and behavior of an object. 
+It's a design pattern or a template that defines the characteristics of an object.
+Object:
+An object is an instance of a class. It's a real-world entity that has properties (data) and behavior (methods). 
+An object is a specific instance of a class, with its own set of attributes (data) and methods (functions).
+-------------------------------------------------------------------------------------------------------------------------------------
+
+// Parent class
+class Person {
+    protected double height;
+    protected double weight;
+
+    public Person(double height, double weight) {
+        this.height = height;
+        this.weight = weight;
+    }
+
+    public void walk() {
+        System.out.println("Person is walking");
+    }
+
+    public void run() {
+        System.out.println("Person is running");
+    }
+
+    public void sit() {
+        System.out.println("Person is sitting");
+    }
+}
+
+// Child class
+class Student extends Person {
+    private String studentId;
+
+    public Student(double height, double weight, String studentId) {
+        super(height, weight); // Call parent class constructor
+        this.studentId = studentId;
+    }
+
+    public void study() {
+        System.out.println("Student is studying");
+    }
+
+    public void displayDetails() {
+        System.out.println("Height: " + height + " cm");
+        System.out.println("Weight: " + weight + " kg");
+        System.out.println("Student ID: " + studentId);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Student student = new Student(170, 60, "S123");
+        student.walk();
+        student.run();
+        student.sit();
+        student.study();
+        student.displayDetails();
+    }
+}
+
+
+Output:
+
+Person is walking
+Person is running
+Person is sitting
+Student is studying
+Height: 170.0 cm
+Weight: 60.0 kg
+Student ID: S123
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+
